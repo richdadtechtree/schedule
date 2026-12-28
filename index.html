@@ -4256,6 +4256,79 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
   }
 }
 </style>
+<style id="worry-note-style">
+/* 걱정 노트: 빠른 기록 + 카드/그래프 한눈에 보기 */
+.wn-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.wn-title { font-size:22px; font-weight:900; letter-spacing:-.5px; color:var(--txt); }
+.wn-sub { font-size:12px; color:var(--txt3); margin-top:4px; line-height:1.6; }
+.wn-quick { display:flex; gap:8px; align-items:stretch; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:8px; box-shadow:var(--shadow); margin-bottom:14px; }
+.wn-quick input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--txt); font-size:15px; padding:8px 10px; font-family:inherit; }
+.wn-quick input::placeholder { color:var(--txt3); }
+.wn-quick button { border:0; border-radius:11px; background:var(--p); color:var(--surface); font-weight:800; padding:0 18px; cursor:pointer; font-family:inherit; }
+.wn-hint { font-size:11px; color:var(--txt3); margin:-6px 2px 16px; line-height:1.7; }
+.wn-hint code { background:var(--surface2); border:1px solid var(--border2); border-radius:5px; padding:1px 5px; color:var(--txt2); font-family:inherit; }
+.wn-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+.wn-stat { text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:15px; padding:13px 15px; cursor:pointer; color:var(--txt); font-family:inherit; }
+.wn-stat:hover { border-color:var(--p); }
+.wn-stat.active { background:var(--p-glow); border-color:var(--p); }
+.wn-stat b { display:block; font-size:22px; line-height:1.1; }
+.wn-stat span { display:block; font-size:11px; color:var(--txt3); font-weight:700; margin-top:4px; }
+.wn-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.wn-seg { display:inline-flex; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:3px; gap:3px; }
+.wn-seg button { border:0; background:transparent; color:var(--txt2); border-radius:9px; padding:7px 14px; font-weight:800; font-size:12px; cursor:pointer; font-family:inherit; }
+.wn-seg button.active { background:var(--surface); color:var(--p); box-shadow:var(--shadow); }
+.wn-check { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--txt2); cursor:pointer; }
+.wn-check input { width:17px; height:17px; accent-color:var(--p); }
+.wn-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.wn-tag { border:1px solid var(--border); background:var(--surface); color:var(--txt2); border-radius:999px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer; font-family:inherit; }
+.wn-tag.active { background:var(--p); border-color:var(--p); color:var(--surface); }
+.wn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.wn-card { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--warn); border-radius:17px; padding:17px; box-shadow:var(--shadow); cursor:pointer; min-height:168px; display:flex; flex-direction:column; gap:9px; }
+.wn-card:hover { border-color:var(--p); border-left-color:var(--warn); }
+.wn-card.resolved { opacity:.55; border-left-color:var(--acc); }
+.wn-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.wn-card-title { font-size:16px; font-weight:850; line-height:1.45; color:var(--txt); overflow-wrap:anywhere; }
+.wn-card.resolved .wn-card-title { text-decoration:line-through; }
+.wn-icon-btn { border:1px solid var(--border); background:var(--surface2); color:var(--txt2); width:30px; height:30px; border-radius:9px; cursor:pointer; flex:0 0 auto; font-size:13px; }
+.wn-detail { font-size:12.5px; line-height:1.65; color:var(--txt2); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; overflow-wrap:break-word; white-space:pre-wrap; }
+.header-nav { gap:2px; }
+.header-nav .nav-item { padding:10px 9px; font-size:12.5px; }
+.wn-next { font-size:12px; line-height:1.55; color:var(--p); background:var(--p-glow); border-radius:10px; padding:8px 10px; overflow-wrap:anywhere; }
+.wn-meta { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:10.5px; color:var(--txt3); }
+.wn-review { font-weight:850; color:var(--warn); }
+.wn-review.overdue { color:var(--danger); }
+.wn-card-tags { display:flex; gap:5px; flex-wrap:wrap; }
+.wn-chip { font-size:10.5px; font-weight:800; color:var(--p); background:var(--p-glow); border-radius:999px; padding:3px 8px; }
+.wn-resolve { border:1px solid var(--border); background:var(--surface2); color:var(--txt2); border-radius:999px; padding:5px 10px; font-size:11px; font-weight:850; cursor:pointer; font-family:inherit; }
+.wn-resolve.done { color:var(--acc); border-color:var(--acc); }
+.wn-empty { grid-column:1/-1; text-align:center; padding:44px 20px; color:var(--txt3); background:var(--surface); border:1px dashed var(--border); border-radius:17px; line-height:1.8; font-size:13px; }
+.wn-graph-wrap { background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+.wn-graph { display:block; width:100%; height:auto; min-height:420px; background-image:radial-gradient(var(--border) 1px, transparent 1px); background-size:24px 24px; }
+.wn-edge { stroke:var(--txt3); stroke-width:1.4; opacity:.42; }
+.wn-edge.link { stroke:var(--p); stroke-width:2.2; opacity:.75; }
+.wn-node { cursor:pointer; }
+.wn-node circle { stroke:var(--surface); stroke-width:3; }
+.wn-node:hover circle { stroke:var(--p); }
+.wn-node text { fill:var(--txt); font-size:13px; font-weight:750; paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; pointer-events:none; }
+.wn-node.tag text { fill:var(--txt2); font-size:12px; font-weight:850; }
+.wn-node.resolved { opacity:.35; }
+.wn-node.due circle { stroke:var(--danger); stroke-width:4; }
+.wn-legend { display:flex; gap:14px; flex-wrap:wrap; padding:11px 15px; border-top:1px solid var(--border2); font-size:11px; color:var(--txt3); font-weight:700; }
+.wn-form-note { font-size:11px; color:var(--txt3); line-height:1.65; }
+@media (max-width:768px) {
+  .wn-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wn-grid { grid-template-columns:1fr; }
+  .wn-quick button { padding:0 14px; }
+  .wn-graph { min-height:340px; }
+  .wn-node text { font-size:15px; }
+  .mobile-nav-item { font-size:10px; padding:6px 0; }
+  #v-worries { padding-bottom:104px; }
+  body[data-current-view="worries"] .mobile-fab,
+  body[data-current-view="worries"] .mobile-memo-fab,
+  body[data-current-view="worries"] .mobile-voice-fab,
+  body[data-current-view="worries"] .voice-fab-label { display:none !important; }
+}
+</style>
     <script>
         // Independent appearance preference: never changes task/memo data.
         function setWorkspaceDesign(design) {
@@ -4529,8 +4602,8 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                 </svg> 시스템 설정</div>
             <div class="sidebar-version" style="margin-top: 8px; padding: 6px 8px 0; border-top: 1px dashed var(--border2); display: flex; justify-content: space-between; font-size: 9px; color: var(--txt3); font-weight: 700; opacity: 0.8;">
-                <span>v1.6.22</span>
-                <span>2026-11-17</span>
+                <span>v1.6.23</span>
+                <span>2026-12-28</span>
             </div>
         </div>
     </aside>
@@ -4582,6 +4655,14 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg> 일기</div>
+                <div class="nav-item" onclick="switchView('worries')"><svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3" />
+                        <circle cx="18" cy="8" r="3" />
+                        <circle cx="10" cy="18" r="3" />
+                        <path d="M8.6 7.2 15.2 7.8M7.4 8.7l1.5 6.5M15.8 10.3l-3.7 5.2" />
+                    </svg> 걱정 노트</div>
                 <div class="nav-item" onclick="switchView('books')"><svg width="14" height="14" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
@@ -4621,6 +4702,7 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             <div id="v-memos" class="view"></div>
             <div id="v-quotes" class="view"></div>
             <div id="v-diary" class="view"></div>
+            <div id="v-worries" class="view"></div>
             <div id="v-books" class="view"></div>
             <div id="v-analytics" class="view"></div>
 
@@ -5019,6 +5101,8 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                 } else if (event === 'SIGNED_OUT') {
                     tasks = [];
                     memos = [];
+                    worries = [];
+                    worryOwner = '';
                     links = [...DEFAULT_LINKS];
                     save();
                     render();
@@ -5060,10 +5144,11 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
         async function handleSignOut() {
             const unsyncedMemos = memos.filter(m => m.dirty).length;
             const unsyncedTasks = tasks.filter(t => t.dirty).length;
-            
-            if (unsyncedMemos > 0 || unsyncedTasks > 0) {
-                const total = unsyncedMemos + unsyncedTasks;
-                const msg = `⚠️ 아직 클라우드에 저장되지 않은 '기기 전용' 데이터가 ${total}개 존재합니다.\n(음성/일반 메모: ${unsyncedMemos}개, 일정: ${unsyncedTasks}개)\n\n지금 로그아웃하시면 동기화되지 않은 데이터는 모두 영구 삭제되어 복구할 수 없습니다.\n정말 로그아웃하시겠습니까?`;
+            const unsyncedWorries = worries.filter(w => w.dirty).length;
+
+            if (unsyncedMemos > 0 || unsyncedTasks > 0 || unsyncedWorries > 0) {
+                const total = unsyncedMemos + unsyncedTasks + unsyncedWorries;
+                const msg = `⚠️ 아직 클라우드에 저장되지 않은 '기기 전용' 데이터가 ${total}개 존재합니다.\n(음성/일반 메모: ${unsyncedMemos}개, 일정: ${unsyncedTasks}개, 걱정 노트: ${unsyncedWorries}개)\n\n지금 로그아웃하시면 동기화되지 않은 데이터는 모두 영구 삭제되어 복구할 수 없습니다.\n정말 로그아웃하시겠습니까?`;
                 if (!confirm(msg)) {
                     return; // 로그아웃 중단
                 }
@@ -5202,7 +5287,7 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                 dataChanged = false;
 
                 if (dbMemos && dbMemos.length > 0) {
-                    const dbMemosRegular = dbMemos.filter(m => !m.id.startsWith('q_') && !m.id.startsWith('bk_'));
+                    const dbMemosRegular = dbMemos.filter(m => !m.id.startsWith('q_') && !m.id.startsWith('bk_') && !m.id.startsWith('w_'));
                     const dbMemosQuotes = dbMemos.filter(m => m.id.startsWith('q_'));
                     const dbMemosBooks = dbMemos.filter(m => m.id.startsWith('bk_'));
 
@@ -5370,6 +5455,11 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                         booksToUpload.forEach(b => syncBookToSupabase(b));
                     }
 
+                    dataChanged = true;
+                }
+
+                // 걱정 노트는 서버 메모가 0개여도 로컬 기록을 올려야 해서 따로 병합
+                if (Array.isArray(dbMemos) && mergeWorriesFromDb(dbMemos)) {
                     dataChanged = true;
                 }
 
@@ -5690,6 +5780,14 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             if (b.completions === undefined) b.completions = 0;
             if (b.grapes === undefined) b.grapes = 0;
         });
+        let worries = [];
+        try { worries = JSON.parse(localStorage.getItem('pne_worries') || '[]'); } catch (_) { worries = []; }
+        if (!Array.isArray(worries)) worries = [];
+        let worryOwner = localStorage.getItem('pne_worries_owner') || '';
+        let worryMode = localStorage.getItem('pne_worry_mode') === 'graph' ? 'graph' : 'cards';
+        let worryTagFilter = 'ALL';
+        let worryStatusFilter = 'all';
+        let worryShowResolved = localStorage.getItem('pne_worry_show_resolved') !== '0';
         let localCatUpdatedAt = localStorage.getItem('pne_cat_updated_at') || new Date(0).toISOString();
         let pinnedMemoIds = new Set(JSON.parse(localStorage.getItem('pne_pinned_memos') || '[]'));
         const MEMO_COLORS = ['#fffde7', '#e8f5e9', '#e3f2fd', '#fce4ec', '#f3e5f5', '#e0f7fa'];
@@ -5727,6 +5825,11 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             localStorage.setItem('pne_quotes', JSON.stringify(quotes));
             localStorage.setItem('pne_quote_cats', JSON.stringify(quoteCats));
             localStorage.setItem('pne_books', JSON.stringify(books));
+            localStorage.setItem('pne_worries', JSON.stringify(worries));
+            if (worryOwner) localStorage.setItem('pne_worries_owner', worryOwner);
+            else localStorage.removeItem('pne_worries_owner');
+            localStorage.setItem('pne_worry_mode', worryMode);
+            localStorage.setItem('pne_worry_show_resolved', worryShowResolved ? '1' : '0');
             scheduleNotifications();
         }
         function markCatsUpdated() {
@@ -6570,8 +6673,9 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
         // ===================== VIEW SWITCH =====================
         function switchView(view) {
             currentView = view;
+            document.body.dataset.currentView = view;
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            const navMap = { overview: '대시보드', kanban: '칸반', matrix: '전략', memos: '스마트', quotes: '좋은글', diary: '일기', books: '책갈피', analytics: '리포트', lecture: '강의', settings: '시스템' };
+            const navMap = { overview: '대시보드', kanban: '칸반', matrix: '전략', memos: '스마트', quotes: '좋은글', diary: '일기', worries: '걱정 노트', books: '책갈피', analytics: '리포트', lecture: '강의', settings: '시스템' };
             Array.from(document.querySelectorAll('.nav-item')).find(el => el.textContent.includes(navMap[view]))?.classList.add('active');
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('v-' + view).classList.add('active');
@@ -6610,6 +6714,7 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             else if (currentView === 'memos') renderMemosView(fMemos);
             else if (currentView === 'quotes') renderQuotesView();
             else if (currentView === 'diary') renderDiaryView();
+            else if (currentView === 'worries') renderWorriesView();
             else if (currentView === 'books') renderBooksView();
             else if (currentView === 'analytics') renderAnalytics(fTasks, fMemos);
             else if (currentView === 'settings') renderSettings();
@@ -8896,7 +9001,7 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
         }
         function exportData() {
             const data = {
-                tasks, memos, quotes, quoteCats, links, catColors, memoCats, checklistItems, weatherLoc,
+                tasks, memos, quotes, quoteCats, books, worries, links, catColors, memoCats, checklistItems, weatherLoc,
                 exportedAt: new Date().toISOString()
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -8938,6 +9043,21 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                         if (data.quoteCats && typeof data.quoteCats === 'object') {
                             quoteCats = { ...quoteCats, ...data.quoteCats };
                         }
+                        if (Array.isArray(data.books)) {
+                            const existingIds = new Set(books.map(b => b.id));
+                            data.books.forEach(b => { if (b && b.id && !existingIds.has(b.id)) books.push(b); });
+                        }
+                        if (Array.isArray(data.worries)) {
+                            const existingIds = new Set(worries.map(w => w.id));
+                            data.worries.forEach(raw => {
+                                const w = normalizeWorry(raw);
+                                if (w.title && !existingIds.has(w.id)) {
+                                    w.dirty = true;
+                                    worries.push(w);
+                                    syncWorryToSupabase(w);
+                                }
+                            });
+                        }
                         showToast('데이터가 병합되었습니다 📂', 'ok');
                     } else {
                         // Overwrite
@@ -8946,6 +9066,11 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                             memos = data.memos || [];
                             quotes = Array.isArray(data.quotes) ? data.quotes : [];
                             quoteCats = data.quoteCats || quoteCats;
+                            if (Array.isArray(data.books)) books = data.books;
+                            if (Array.isArray(data.worries)) {
+                                worries = data.worries.map(normalizeWorry).filter(w => w.title);
+                                worries.forEach(w => { w.dirty = true; syncWorryToSupabase(w); });
+                            }
                             links = data.links || links;
                             catColors = data.catColors || catColors;
                             memoCats = data.memoCats || memoCats;
@@ -9424,11 +9549,22 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             if (e.key === 'p' && !e.target.matches('input,textarea,select') && !document.getElementById('lock-screen').classList.contains('show')) {
                 e.preventDefault(); openBookModal();
             }
+            // w 키: 걱정 빠른 기록 (한글 입력 상태에서도 물리 키 위치로 인식)
+            if ((e.key.toLowerCase() === 'w' || e.code === 'KeyW') && !e.ctrlKey && !e.metaKey && !e.altKey
+                && !e.target.matches('input,textarea,select,[contenteditable="true"]')
+                && !document.getElementById('lock-screen').classList.contains('show')) {
+                e.preventDefault(); openWorryQuickCapture();
+            }
             // ESC: 빠른 캡처 닫기
             if (e.key === 'Escape') {
                 closeQuickCapture();
                 closeQuoteQuickCapture();
+                closeWorryQuickCapture();
                 closeModals();
+            }
+            // Enter: 걱정 빠른 기록에서 저장
+            if (e.key === 'Enter' && document.getElementById('wqc-panel')?.classList.contains('open')) {
+                e.preventDefault(); saveWorryQuickCapture();
             }
             // Enter: 좋은글 빠른 캡처에서 저장
             if (e.key === 'Enter' && document.getElementById('qqc-panel')?.classList.contains('open')) {
@@ -10279,6 +10415,589 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
     </div>`;
         }
 
+        // ===================== 걱정 노트 (WORRIES) =====================
+        // 좋은글·책갈피처럼 memos 테이블을 재사용한다. id는 w_ 접두사,
+        // category는 '걱정노트', content에는 나머지 항목을 JSON으로 넣는다.
+        // 삭제는 제목을 비운 tombstone 행으로 남겨 다른 기기에서 되살아나지 않게 한다.
+        const WORRY_JSON_PREFIX = 'WORRY_JSON::';
+        const WORRY_TAG_COLORS = ['#25634f', '#94621e', '#366aa0', '#8b5cf6', '#bb4148', '#0f766e', '#b45309', '#4d7c0f'];
+
+        function normalizeWorry(w) {
+            const now = new Date().toISOString();
+            return {
+                id: String(w?.id || ('w_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8))),
+                title: String(w?.title || '').trim(),
+                detail: String(w?.detail || ''),
+                tags: Array.isArray(w?.tags) ? [...new Set(w.tags.map(t => String(t).replace(/^#/, '').trim()).filter(Boolean))] : [],
+                controllable: String(w?.controllable || ''),
+                nextStep: String(w?.nextStep || ''),
+                reviewDate: String(w?.reviewDate || ''),
+                resolved: !!w?.resolved,
+                resolvedAt: w?.resolvedAt || null,
+                createdAt: w?.createdAt || now,
+                updatedAt: w?.updatedAt || w?.createdAt || now,
+                dirty: !!w?.dirty
+            };
+        }
+        worries = worries.map(normalizeWorry).filter(w => w.title);
+
+        function worryParseText(text) {
+            const tags = [];
+            const title = String(text || '')
+                .replace(/(^|\s)#([^\s#\[\]]+)/g, (m, pre, tag) => {
+                    const clean = tag.replace(/[.,!?;:]+$/, '');
+                    if (clean) tags.push(clean);
+                    return pre;
+                })
+                .replace(/\s+/g, ' ')
+                .trim();
+            return { title, tags: [...new Set(tags)] };
+        }
+        function worryParseTagsInput(text) {
+            return [...new Set(String(text || '').split(/[\s,]+/).map(t => t.replace(/^#/, '').trim()).filter(Boolean))];
+        }
+        function worryLinkTitles(w) {
+            const text = [w.title, w.detail, w.controllable, w.nextStep].join('\n');
+            return [...text.matchAll(/\[\[([^\]]+)\]\]/g)].map(m => m[1].trim()).filter(Boolean);
+        }
+        function worryTagColor(tag) {
+            let h = 0;
+            for (const ch of String(tag)) h = ((h * 31) + ch.charCodeAt(0)) >>> 0;
+            return WORRY_TAG_COLORS[h % WORRY_TAG_COLORS.length];
+        }
+        function worryIsDue(w) {
+            return !w.resolved && !!w.reviewDate && w.reviewDate <= today();
+        }
+        function worrySearchText(w) {
+            return [w.title, w.detail, w.controllable, w.nextStep, ...(w.tags || [])].join(' ').toLowerCase();
+        }
+        function worryFiltered() {
+            const q = (searchQuery || '').trim().toLowerCase();
+            return worries
+                .filter(w => worryShowResolved || !w.resolved || worryStatusFilter === 'resolved')
+                .filter(w => worryStatusFilter === 'all'
+                    || (worryStatusFilter === 'open' && !w.resolved)
+                    || (worryStatusFilter === 'review' && worryIsDue(w))
+                    || (worryStatusFilter === 'resolved' && w.resolved))
+                .filter(w => worryTagFilter === 'ALL' || (w.tags || []).includes(worryTagFilter))
+                .filter(w => !q || worrySearchText(w).includes(q))
+                .sort((a, b) => Number(a.resolved) - Number(b.resolved)
+                    || Number(worryIsDue(b)) - Number(worryIsDue(a))
+                    || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        }
+        function worryTagCounts() {
+            const counts = new Map();
+            worries.forEach(w => (w.tags || []).forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+            return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+        }
+
+        async function syncWorryToSupabase(w) {
+            if (!supabaseClient || !currentUser) { w.dirty = true; save(); return false; }
+            try {
+                const { error } = await supabaseClient.from('memos').upsert({
+                    id: w.id,
+                    user_id: currentUser.id,
+                    title: w.title,
+                    content: WORRY_JSON_PREFIX + JSON.stringify({
+                        detail: w.detail, tags: w.tags, controllable: w.controllable,
+                        nextStep: w.nextStep, reviewDate: w.reviewDate, resolved: w.resolved,
+                        resolvedAt: w.resolvedAt, createdAt: w.createdAt, updatedAt: w.updatedAt
+                    }),
+                    checklist: '',
+                    color: w.resolved ? '#e8f5e9' : '#fff3e0',
+                    category: '걱정노트',
+                    locked: false,
+                    checklist_items: [],
+                    updated_at: new Date().toISOString()
+                });
+                if (error) throw error;
+                w.dirty = false;
+                worryOwner = currentUser.id;
+                save();
+                return true;
+            } catch (e) {
+                console.error('걱정 노트 클라우드 저장 실패:', e);
+                w.dirty = true;
+                save();
+                showToast('걱정 노트 클라우드 저장 실패: ' + (e.message || e), 'err');
+                return false;
+            }
+        }
+        async function syncWorryTombstone(id, updatedAt) {
+            if (!supabaseClient || !currentUser) return false;
+            try {
+                const { error } = await supabaseClient.from('memos').upsert({
+                    id,
+                    user_id: currentUser.id,
+                    title: '',
+                    content: WORRY_JSON_PREFIX + JSON.stringify({ deleted: true, updatedAt }),
+                    checklist: '',
+                    color: '#ffffff',
+                    category: '걱정노트::삭제',
+                    locked: false,
+                    checklist_items: [],
+                    updated_at: new Date().toISOString()
+                });
+                if (error) throw error;
+                worryOwner = currentUser.id;
+                save();
+                return true;
+            } catch (e) {
+                console.error('걱정 노트 삭제 동기화 실패:', e);
+                showToast('걱정 노트 삭제 동기화 실패: ' + (e.message || e), 'err');
+                return false;
+            }
+        }
+        function worryFromDb(row) {
+            let data = {};
+            const content = String(row.content || '');
+            if (content.startsWith(WORRY_JSON_PREFIX)) {
+                try { data = JSON.parse(content.slice(WORRY_JSON_PREFIX.length)) || {}; } catch (_) { data = {}; }
+            } else if (content) {
+                data = { detail: content };
+            }
+            const updatedAt = data.updatedAt || row.updated_at || new Date().toISOString();
+            if (data.deleted || row.category === '걱정노트::삭제') {
+                return { deleted: true, updatedAt, worry: null };
+            }
+            return {
+                deleted: false,
+                updatedAt,
+                worry: normalizeWorry({
+                    ...data,
+                    id: row.id,
+                    title: row.title || data.title || '',
+                    createdAt: data.createdAt || row.updated_at,
+                    updatedAt,
+                    dirty: false
+                })
+            };
+        }
+        function mergeWorriesFromDb(dbMemos) {
+            if (!currentUser) return false;
+            const before = JSON.stringify(worries);
+            // 다른 계정의 로컬 걱정이 새 계정으로 올라가지 않게 막는다.
+            const local = (worryOwner && worryOwner !== currentUser.id)
+                ? []
+                : worries.map(normalizeWorry).filter(w => w.title);
+            const dbRows = dbMemos.filter(m => String(m.id).startsWith('w_'));
+            const dbMap = new Map(dbRows.map(r => [r.id, r]));
+            const merged = [];
+            const toUpload = [];
+            const processed = new Set();
+
+            for (const w of local) {
+                const row = dbMap.get(w.id);
+                if (!row) {
+                    merged.push(w);
+                    toUpload.push(w);
+                    continue;
+                }
+                processed.add(w.id);
+                const parsed = worryFromDb(row);
+                if (parsed.deleted) {
+                    if (String(w.updatedAt) > String(parsed.updatedAt)) {
+                        merged.push(w);
+                        toUpload.push(w);
+                    }
+                } else if (String(w.updatedAt) >= String(parsed.updatedAt)) {
+                    merged.push(w);
+                    if (w.dirty || String(w.updatedAt) > String(parsed.updatedAt)) toUpload.push(w);
+                } else if (parsed.worry?.title) {
+                    merged.push(parsed.worry);
+                }
+            }
+            for (const row of dbRows) {
+                if (processed.has(row.id)) continue;
+                const parsed = worryFromDb(row);
+                if (!parsed.deleted && parsed.worry?.title) merged.push(parsed.worry);
+            }
+            merged.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+            worries = merged;
+            worryOwner = currentUser.id;
+            localStorage.setItem('pne_worries', JSON.stringify(worries));
+            localStorage.setItem('pne_worries_owner', worryOwner);
+            toUpload.forEach(w => syncWorryToSupabase(w));
+            return before !== JSON.stringify(worries);
+        }
+
+        function addWorryFromText(text) {
+            const parsed = worryParseText(text);
+            if (!parsed.title) {
+                showToast('걱정 내용을 한 줄 적어줘.', 'err');
+                return null;
+            }
+            const now = new Date().toISOString();
+            const w = normalizeWorry({
+                id: 'w_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+                title: parsed.title,
+                tags: parsed.tags,
+                createdAt: now,
+                updatedAt: now,
+                dirty: true
+            });
+            worries.unshift(w);
+            if (currentUser) worryOwner = currentUser.id;
+            save();
+            render();
+            syncWorryToSupabase(w);
+            showToast('걱정 노트에 적어뒀어. 🌿', 'ok');
+            return w;
+        }
+        function addWorryQuick() {
+            const input = document.getElementById('wn-quick-input');
+            if (!input) return;
+            const added = addWorryFromText(input.value);
+            if (added) {
+                const next = document.getElementById('wn-quick-input');
+                if (next) next.focus();
+            }
+        }
+        function setWorryMode(mode) {
+            worryMode = mode === 'graph' ? 'graph' : 'cards';
+            save();
+            render();
+        }
+        function setWorryStatusFilter(status) {
+            worryStatusFilter = status;
+            if (status === 'resolved') worryShowResolved = true;
+            save();
+            render();
+        }
+        function setWorryTagFilter(tag) {
+            worryTagFilter = (worryTagFilter === tag) ? 'ALL' : tag;
+            render();
+        }
+        function setWorryShowResolved(checked) {
+            worryShowResolved = !!checked;
+            save();
+            render();
+        }
+        function toggleWorryResolved(id, event) {
+            if (event) event.stopPropagation();
+            const w = worries.find(x => x.id === id);
+            if (!w) return;
+            w.resolved = !w.resolved;
+            w.resolvedAt = w.resolved ? new Date().toISOString() : null;
+            w.updatedAt = new Date().toISOString();
+            w.dirty = true;
+            save();
+            render();
+            syncWorryToSupabase(w);
+            showToast(w.resolved ? '해결됨으로 표시했어. 🎉' : '다시 진행 중으로 돌렸어.', 'ok');
+        }
+        function deleteWorry(id, event) {
+            if (event) event.stopPropagation();
+            const w = worries.find(x => x.id === id);
+            if (!w) return;
+            if (!confirm(`"${w.title}" 걱정을 삭제할까요?\n삭제하면 되돌릴 수 없어요.`)) return;
+            const updatedAt = new Date().toISOString();
+            worries = worries.filter(x => x.id !== id);
+            save();
+            closeModals();
+            render();
+            syncWorryTombstone(id, updatedAt);
+            showToast('걱정을 삭제했어.', 'ok');
+        }
+
+        function openWorryModal(id) {
+            const w = id ? worries.find(x => x.id === id) : null;
+            document.getElementById('wn-id').value = w?.id || '';
+            document.getElementById('wn-title').value = w?.title || '';
+            document.getElementById('wn-detail').value = w?.detail || '';
+            document.getElementById('wn-tags').value = (w?.tags || []).map(t => '#' + t).join(' ');
+            document.getElementById('wn-controllable').value = w?.controllable || '';
+            document.getElementById('wn-next').value = w?.nextStep || '';
+            document.getElementById('wn-review').value = w?.reviewDate || '';
+            document.getElementById('wn-resolved').checked = !!w?.resolved;
+            document.getElementById('wn-modal-title').textContent = w ? '🌿 걱정 노트' : '🌿 걱정 적기';
+            document.getElementById('wn-delete-btn').style.display = w ? '' : 'none';
+            document.getElementById('worry-modal').classList.add('open');
+            setTimeout(() => document.getElementById('wn-title').focus(), 50);
+        }
+        function saveWorryModal() {
+            const id = document.getElementById('wn-id').value;
+            const parsed = worryParseText(document.getElementById('wn-title').value);
+            if (!parsed.title) { showToast('걱정 제목을 적어줘.', 'err'); return; }
+            const tags = [...new Set([...parsed.tags, ...worryParseTagsInput(document.getElementById('wn-tags').value)])];
+            const now = new Date().toISOString();
+            let w = id ? worries.find(x => x.id === id) : null;
+            const oldTitle = w?.title || '';
+            const resolved = document.getElementById('wn-resolved').checked;
+            if (!w) {
+                w = normalizeWorry({ id: 'w_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), createdAt: now });
+                worries.unshift(w);
+            }
+            Object.assign(w, {
+                title: parsed.title,
+                detail: document.getElementById('wn-detail').value.trim(),
+                tags,
+                controllable: document.getElementById('wn-controllable').value.trim(),
+                nextStep: document.getElementById('wn-next').value.trim(),
+                reviewDate: document.getElementById('wn-review').value,
+                resolved,
+                resolvedAt: resolved ? (w.resolvedAt || now) : null,
+                updatedAt: now,
+                dirty: true
+            });
+            if (currentUser) worryOwner = currentUser.id;
+            save();
+            closeModals();
+            render();
+            syncWorryToSupabase(w);
+
+            // 제목이 바뀌면 다른 걱정의 [[옛 제목]] 연결도 따라 바꾼다.
+            if (oldTitle && oldTitle !== w.title) {
+                const oldLink = `[[${oldTitle}]]`;
+                worries.filter(x => x.id !== w.id).forEach(x => {
+                    let changed = false;
+                    ['title', 'detail', 'controllable', 'nextStep'].forEach(k => {
+                        if (String(x[k] || '').includes(oldLink)) {
+                            x[k] = String(x[k]).split(oldLink).join(`[[${w.title}]]`);
+                            changed = true;
+                        }
+                    });
+                    if (changed) {
+                        x.updatedAt = new Date().toISOString();
+                        x.dirty = true;
+                        syncWorryToSupabase(x);
+                    }
+                });
+                save();
+                render();
+            }
+            showToast('걱정 노트를 저장했어. 🌿', 'ok');
+        }
+
+        function openWorryQuickCapture() {
+            document.getElementById('wqc-panel').classList.add('open');
+            document.getElementById('wqc-backdrop').classList.add('open');
+            document.getElementById('wqc-input').value = '';
+            document.getElementById('wqc-input').focus();
+        }
+        function closeWorryQuickCapture() {
+            document.getElementById('wqc-panel')?.classList.remove('open');
+            document.getElementById('wqc-backdrop')?.classList.remove('open');
+        }
+        function saveWorryQuickCapture() {
+            const input = document.getElementById('wqc-input');
+            if (!input.value.trim()) { closeWorryQuickCapture(); return; }
+            if (addWorryFromText(input.value)) closeWorryQuickCapture();
+        }
+
+        function renderWorryGraph(list) {
+            if (!list.length) {
+                return `<div class="wn-empty">그래프로 보여줄 걱정이 없어요.<br>위에 한 줄 적으면 점이 생기고, 같은 <b>#태그</b>끼리 선으로 이어져요.</div>`;
+            }
+            const W = 1000, H = 620;
+            const nodes = [];
+            const nodeByKey = new Map();
+            const addNode = (node) => {
+                if (!nodeByKey.has(node.key)) {
+                    nodeByKey.set(node.key, nodes.length);
+                    nodes.push({ degree: 0, ...node });
+                }
+                return nodeByKey.get(node.key);
+            };
+            list.forEach(w => addNode({
+                key: 'w:' + w.id, type: 'worry', id: w.id, label: w.title,
+                resolved: w.resolved, due: worryIsDue(w),
+                color: w.tags?.length ? worryTagColor(w.tags[0]) : 'var(--p)'
+            }));
+            list.forEach(w => (w.tags || []).forEach(tag => addNode({
+                key: 't:' + tag, type: 'tag', tag, label: '#' + tag, color: worryTagColor(tag)
+            })));
+
+            const edges = [];
+            const edgeSeen = new Set();
+            const addEdge = (a, b, kind) => {
+                if (a === undefined || b === undefined || a === b) return;
+                const key = [Math.min(a, b), Math.max(a, b), kind].join(':');
+                if (edgeSeen.has(key)) return;
+                edgeSeen.add(key);
+                edges.push({ a, b, kind });
+                nodes[a].degree++;
+                nodes[b].degree++;
+            };
+            const byTitle = new Map(list.map(w => [w.title.trim().toLowerCase(), w]));
+            list.forEach(w => {
+                const a = nodeByKey.get('w:' + w.id);
+                (w.tags || []).forEach(tag => addEdge(a, nodeByKey.get('t:' + tag), 'tag'));
+                worryLinkTitles(w).forEach(title => {
+                    const target = byTitle.get(title.trim().toLowerCase());
+                    if (target) addEdge(a, nodeByKey.get('w:' + target.id), 'link');
+                });
+            });
+
+            const hash = (s) => {
+                let h = 2166136261;
+                for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+                return (h >>> 0) / 4294967295;
+            };
+            nodes.forEach((n, i) => {
+                const angle = (i / Math.max(nodes.length, 1)) * Math.PI * 2 + hash(n.key) * .7;
+                const radius = n.type === 'tag' ? 115 + hash(n.key + 'r') * 55 : 225 + hash(n.key + 'r') * 85;
+                n.x = W / 2 + Math.cos(angle) * radius * 1.35;
+                n.y = H / 2 + Math.sin(angle) * radius * .78;
+                n.r = n.type === 'tag' ? Math.min(8 + n.degree * 1.5, 16) : Math.min(10 + n.degree * 1.2, 18);
+                n.vx = 0; n.vy = 0;
+            });
+            for (let step = 0; step < 220; step++) {
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const a = nodes[i], b = nodes[j];
+                        let dx = a.x - b.x, dy = a.y - b.y;
+                        let d2 = dx * dx + dy * dy;
+                        if (d2 < 1) { dx = hash(a.key + b.key) - .5; dy = hash(b.key + a.key) - .5; d2 = 1; }
+                        const force = Math.min(2600 / d2, 1.6);
+                        const d = Math.sqrt(d2);
+                        a.vx += (dx / d) * force; a.vy += (dy / d) * force;
+                        b.vx -= (dx / d) * force; b.vy -= (dy / d) * force;
+                    }
+                }
+                edges.forEach(e => {
+                    const a = nodes[e.a], b = nodes[e.b];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const d = Math.max(Math.hypot(dx, dy), 1);
+                    const want = e.kind === 'link' ? 205 : 155;
+                    const force = (d - want) * .03;
+                    a.vx += (dx / d) * force; a.vy += (dy / d) * force;
+                    b.vx -= (dx / d) * force; b.vy -= (dy / d) * force;
+                });
+                nodes.forEach(n => {
+                    n.vx += (W / 2 - n.x) * .004;
+                    n.vy += (H / 2 - n.y) * .005;
+                    n.x = Math.max(78, Math.min(W - 78, n.x + n.vx));
+                    n.y = Math.max(52, Math.min(H - 58, n.y + n.vy));
+                    n.vx *= .72; n.vy *= .72;
+                });
+            }
+
+            // 점들이 한쪽에 몰리지 않게 그래프 전체를 화면 안에 고르게 펼친다.
+            if (nodes.length > 1) {
+                const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+                const minX = Math.min(...xs), maxX = Math.max(...xs);
+                const minY = Math.min(...ys), maxY = Math.max(...ys);
+                nodes.forEach(n => {
+                    n.x = maxX > minX ? 105 + ((n.x - minX) / (maxX - minX)) * (W - 210) : W / 2;
+                    n.y = maxY > minY ? 78 + ((n.y - minY) / (maxY - minY)) * (H - 170) : H / 2;
+                });
+            } else if (nodes.length === 1) {
+                nodes[0].x = W / 2;
+                nodes[0].y = H / 2;
+            }
+
+            const edgeSvg = edges.map(e => {
+                const a = nodes[e.a], b = nodes[e.b];
+                return `<line class="wn-edge ${e.kind === 'link' ? 'link' : ''}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"></line>`;
+            }).join('');
+            const nodeSvg = nodes.map(n => {
+                const label = n.label.length > 17 ? n.label.slice(0, 16) + '…' : n.label;
+                const cls = ['wn-node', n.type, n.resolved ? 'resolved' : '', n.due ? 'due' : ''].join(' ');
+                const data = n.type === 'worry'
+                    ? `data-worry-node="${diaryEsc(n.id)}"`
+                    : `data-worry-tag-node="${diaryEsc(n.tag)}"`;
+                return `<g class="${cls}" ${data} tabindex="0" role="button" aria-label="${diaryEsc(n.label)}">
+                    <title>${diaryEsc(n.label)}</title>
+                    <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" style="fill:${n.color}"></circle>
+                    <text x="${n.x.toFixed(1)}" y="${(n.y + n.r + 17).toFixed(1)}" text-anchor="middle">${diaryEsc(label)}</text>
+                </g>`;
+            }).join('');
+            return `<div class="wn-graph-wrap">
+                <svg class="wn-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="걱정 연결 그래프">${edgeSvg}${nodeSvg}</svg>
+                <div class="wn-legend"><span>● 걱정</span><span>● #태그</span><span>굵은 선 = [[연결]]</span><span>빨간 테두리 = 다시 볼 때가 됨</span><span>점을 누르면 열려요</span></div>
+            </div>`;
+        }
+
+        function renderWorriesView() {
+            const area = document.getElementById('v-worries');
+            if (!area) return;
+            const list = worryFiltered();
+            const openCount = worries.filter(w => !w.resolved).length;
+            const reviewCount = worries.filter(worryIsDue).length;
+            const resolvedCount = worries.filter(w => w.resolved).length;
+            const tagCounts = worryTagCounts();
+            const stat = (status, count, label) => `
+                <button type="button" class="wn-stat ${worryStatusFilter === status ? 'active' : ''}" onclick="setWorryStatusFilter('${status}')">
+                    <b>${count}</b><span>${label}</span>
+                </button>`;
+
+            const cards = list.map(w => {
+                const review = w.reviewDate
+                    ? `<span class="wn-review ${worryIsDue(w) ? 'overdue' : ''}">${worryIsDue(w) ? '⏰ 다시 볼 때' : '다시 보기'} ${diaryEsc(w.reviewDate.slice(5))}</span>`
+                    : '<span></span>';
+                return `<article class="wn-card animate ${w.resolved ? 'resolved' : ''}" onclick="openWorryModal('${w.id}')">
+                    <div class="wn-card-top">
+                        <div class="wn-card-title">${diaryEsc(w.title)}</div>
+                        <button type="button" class="wn-icon-btn" title="삭제" aria-label="삭제" onclick="deleteWorry('${w.id}', event)">✕</button>
+                    </div>
+                    ${w.detail ? `<div class="wn-detail">${diaryEsc(w.detail)}</div>` : ''}
+                    ${w.nextStep ? `<div class="wn-next">다음 한 걸음 · ${diaryEsc(w.nextStep)}</div>` : ''}
+                    ${(w.tags || []).length ? `<div class="wn-card-tags">${w.tags.map(t => `<span class="wn-chip">#${diaryEsc(t)}</span>`).join('')}</div>` : ''}
+                    <div class="wn-meta">
+                        ${review}
+                        <span>${diaryEsc(memoTimeAgo(w.updatedAt))}</span>
+                        <button type="button" class="wn-resolve ${w.resolved ? 'done' : ''}" onclick="toggleWorryResolved('${w.id}', event)">${w.resolved ? '✓ 해결됨' : '해결됨으로 표시'}</button>
+                    </div>
+                </article>`;
+            }).join('');
+
+            area.innerHTML = `
+                <div class="wn-head">
+                    <div>
+                        <div class="wn-title">🌿 걱정 노트</div>
+                        <div class="wn-sub">머릿속에 맴도는 걱정을 한 줄로 내려놓고, 태그와 연결로 한눈에 봐요.</div>
+                    </div>
+                    <button type="button" class="btn btn-ghost" onclick="openWorryModal()">자세히 적기</button>
+                </div>
+                <div class="wn-quick">
+                    <input id="wn-quick-input" type="text" autocomplete="off"
+                        placeholder="지금 걱정되는 건?  예) 경주 여행 날씨 #가족 #여행"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();addWorryQuick();}">
+                    <button type="button" onclick="addWorryQuick()">기록</button>
+                </div>
+                <div class="wn-hint">Enter면 바로 저장돼요. <code>#태그</code>를 붙이면 같은 걱정끼리 이어지고, <code>[[다른 걱정 제목]]</code>이라고 쓰면 직접 연결돼요. 다른 화면에서는 <code>w</code> 키로 빠르게 적을 수 있어요.</div>
+                <div class="wn-summary">
+                    ${stat('open', openCount, '진행 중')}
+                    ${stat('review', reviewCount, '다시 볼 때가 됨')}
+                    ${stat('resolved', resolvedCount, '해결됨')}
+                    ${stat('all', worries.length, '전체 걱정')}
+                </div>
+                <div class="wn-toolbar">
+                    <div class="wn-seg" role="group" aria-label="걱정 노트 보기 방식">
+                        <button type="button" class="${worryMode === 'cards' ? 'active' : ''}" onclick="setWorryMode('cards')">카드</button>
+                        <button type="button" class="${worryMode === 'graph' ? 'active' : ''}" onclick="setWorryMode('graph')">그래프</button>
+                    </div>
+                    <label class="wn-check"><input type="checkbox" ${worryShowResolved ? 'checked' : ''} onchange="setWorryShowResolved(this.checked)"> 해결된 걱정도 보기</label>
+                </div>
+                ${tagCounts.length ? `<div class="wn-tags">
+                    <button type="button" class="wn-tag ${worryTagFilter === 'ALL' ? 'active' : ''}" data-worry-tag="ALL">전체 ${worries.length}</button>
+                    ${tagCounts.map(([tag, count]) => `<button type="button" class="wn-tag ${worryTagFilter === tag ? 'active' : ''}" data-worry-tag="${diaryEsc(tag)}">#${diaryEsc(tag)} ${count}</button>`).join('')}
+                </div>` : ''}
+                ${worryMode === 'graph'
+                    ? renderWorryGraph(list)
+                    : `<div class="wn-grid">${cards || `<div class="wn-empty">아직 적어둔 걱정이 없어요.<br>위에 한 줄만 적어보세요. 예) <b>새 노트북 파일 옮기기 #컴퓨터</b></div>`}</div>`}
+            `;
+
+            area.querySelectorAll('[data-worry-tag]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tag = btn.getAttribute('data-worry-tag');
+                    if (tag === 'ALL') { worryTagFilter = 'ALL'; render(); }
+                    else setWorryTagFilter(tag);
+                });
+            });
+            area.querySelectorAll('[data-worry-node]').forEach(node => {
+                const open = () => openWorryModal(node.getAttribute('data-worry-node'));
+                node.addEventListener('click', open);
+                node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            });
+            area.querySelectorAll('[data-worry-tag-node]').forEach(node => {
+                const pick = () => setWorryTagFilter(node.getAttribute('data-worry-tag-node'));
+                node.addEventListener('click', pick);
+                node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+            });
+        }
+
         function markQuoteCatsUpdated() {
             save();
             render();
@@ -10497,6 +11216,76 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
             </div>
         </div>
     </div>
+    <!-- WORRY QUICK CAPTURE -->
+    <div class="qc-backdrop" id="wqc-backdrop"
+        onclick="if(event.target === this && mousedownTarget === this) closeWorryQuickCapture()"></div>
+    <div class="quick-capture" id="wqc-panel">
+        <div class="qc-header">
+            <div class="qc-icon" style="background:#94621e;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="8" r="3" />
+                    <circle cx="10" cy="18" r="3" />
+                    <path d="M8.6 7.2 15.2 7.8M7.4 8.7l1.5 6.5M15.8 10.3l-3.7 5.2" />
+                </svg></div>
+            <input class="qc-input" id="wqc-input" placeholder="지금 걱정되는 건? (예: 경주 여행 날씨 #가족 #여행)">
+        </div>
+        <div class="qc-hint">
+            <div style="display:flex; flex-direction:column; gap:4px">
+                <div>🏷️ <b>태그</b>: #가족, #돈, #건강처럼 붙이면 같은 걱정끼리 이어져요.</div>
+                <div>🔗 <b>연결</b>: [[다른 걱정 제목]]이라고 쓰면 그래프에서 직접 이어져요.</div>
+            </div>
+            <div style="text-align:right">
+                <div style="margin-bottom:6px"><kbd>Enter</kbd> 저장 &nbsp; <kbd>Esc</kbd> 닫기</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WORRY MODAL -->
+    <div class="modal-overlay" id="worry-modal">
+        <div class="modal-box" style="max-width:560px">
+            <button class="modal-close" onclick="closeModals()">✕</button>
+            <div class="modal-title" id="wn-modal-title">🌿 걱정 노트</div>
+            <div class="form-grid">
+                <input type="hidden" id="wn-id">
+                <div class="form-field">
+                    <label>걱정</label>
+                    <input type="text" id="wn-title" placeholder="예) 경주 여행 날씨" autocomplete="off">
+                </div>
+                <div class="form-field">
+                    <label>자세히 (선택)</label>
+                    <textarea id="wn-detail" rows="3" placeholder="무엇이 어떻게 걱정되는지, [[다른 걱정 제목]]으로 연결할 수도 있어요."></textarea>
+                </div>
+                <div class="form-field">
+                    <label>태그 (선택)</label>
+                    <input type="text" id="wn-tags" placeholder="#가족 #여행" autocomplete="off">
+                </div>
+                <div class="form-field">
+                    <label>내가 할 수 있는 것 (선택)</label>
+                    <textarea id="wn-controllable" rows="2" placeholder="내 손으로 바꿀 수 있는 부분만 적어보세요."></textarea>
+                </div>
+                <div class="form-field">
+                    <label>다음 한 걸음 (선택)</label>
+                    <input type="text" id="wn-next" placeholder="예) 우산이랑 여벌 양말 챙기기" autocomplete="off">
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+                    <div class="form-field" style="flex:1;min-width:170px">
+                        <label>다시 볼 날짜 (선택)</label>
+                        <input type="date" id="wn-review">
+                    </div>
+                    <label class="wn-check" style="padding-bottom:11px">
+                        <input type="checkbox" id="wn-resolved"> 해결됨
+                    </label>
+                </div>
+                <div class="wn-form-note">한 줄만 적어도 괜찮아요. 나머지는 마음이 정리될 때 채우면 돼요.</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn btn-primary" style="flex:1;justify-content:center;padding:12px;font-weight:800;" onclick="saveWorryModal()">저장하기</button>
+                    <button class="btn btn-ghost" id="wn-delete-btn" style="justify-content:center;padding:12px;color:var(--danger);" onclick="deleteWorry(document.getElementById('wn-id').value, event)">삭제</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- RANGE DELETE MODAL -->
     <div class="modal-overlay" id="range-delete-modal">
         <div class="modal-box" style="max-width:360px">
@@ -10801,6 +11590,16 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
                 일기
+            </div>
+            <div class="mobile-nav-item" id="mnav-worries" onclick="switchView('worries');closeSidebar()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="8" r="3" />
+                    <circle cx="10" cy="18" r="3" />
+                    <path d="M8.6 7.2 15.2 7.8M7.4 8.7l1.5 6.5M15.8 10.3l-3.7 5.2" />
+                </svg>
+                걱정
             </div>
             <div class="mobile-nav-item" id="mnav-analytics" onclick="switchView('analytics');closeSidebar()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
