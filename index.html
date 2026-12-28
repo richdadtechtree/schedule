@@ -4615,7 +4615,7 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                 </svg> 시스템 설정</div>
             <div class="sidebar-version" style="margin-top: 8px; padding: 6px 8px 0; border-top: 1px dashed var(--border2); display: flex; justify-content: space-between; font-size: 9px; color: var(--txt3); font-weight: 700; opacity: 0.8;">
-                <span>v1.6.24</span>
+                <span>v1.6.25</span>
                 <span>2026-12-28</span>
             </div>
         </div>
@@ -4640,6 +4640,14 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                         <rect x="3" y="14" width="7" height="7" rx="1" />
                         <rect x="14" y="14" width="7" height="7" rx="1" />
                     </svg> 대시보드</div>
+                <div class="nav-item" onclick="switchView('worries')"><svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3" />
+                        <circle cx="18" cy="8" r="3" />
+                        <circle cx="10" cy="18" r="3" />
+                        <path d="M8.6 7.2 15.2 7.8M7.4 8.7l1.5 6.5M15.8 10.3l-3.7 5.2" />
+                    </svg> 걱정 노트</div>
                 <div class="nav-item" onclick="switchView('kanban')"><svg width="14" height="14" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="5" height="18" rx="1" />
@@ -4668,14 +4676,6 @@ button,[role=button],input,select,textarea { touch-action:manipulation; }
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg> 일기</div>
-                <div class="nav-item" onclick="switchView('worries')"><svg width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="6" cy="6" r="3" />
-                        <circle cx="18" cy="8" r="3" />
-                        <circle cx="10" cy="18" r="3" />
-                        <path d="M8.6 7.2 15.2 7.8M7.4 8.7l1.5 6.5M15.8 10.3l-3.7 5.2" />
-                    </svg> 걱정 노트</div>
                 <div class="nav-item" onclick="switchView('books')"><svg width="14" height="14" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
